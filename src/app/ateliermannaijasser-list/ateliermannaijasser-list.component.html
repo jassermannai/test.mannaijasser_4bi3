@@ -1,0 +1,28 @@
+<h2>Liste des Ateliers</h2>
+<button (click)="addAtelier()">Ajouter un Atelier</button>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nom</th>
+      <th>Email Formateur</th>
+      <th>Nombre de Participants</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let atelier of ateliers">
+      <td>{{ atelier.id }}</td>
+      <td>{{ atelier.nom }}</td>
+      <td>{{ atelier.emailFormateur }}</td>
+      <td>{{ atelier.nbrParticipant }}</td>
+      <td>{{ atelier.statut ? 'Actif' : 'Inactif' }}</td>
+      <td>
+        <button (click)="viewDetails(atelier.id)">Détails</button>
+        <button (click)="editAtelier(atelier.id)">Modifier</button>
+        <button (click)="deleteAtelier(atelier.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

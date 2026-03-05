@@ -1,0 +1,12 @@
+<h2>Détails de l'Atelier</h2>
+<div *ngIf="atelier">
+  <p><strong>ID:</strong> {{ atelier.id }}</p>
+  <p><strong>Nom:</strong> {{ atelier.nom }}</p>
+  <p><strong>Email Formateur:</strong> {{ atelier.emailFormateur }}</p>
+  <p><strong>Nombre de Participants:</strong> {{ atelier.nbrParticipant }}</p>
+  <p><strong>Statut:</strong> {{ atelier.statut ? 'Actif' : 'Inactif' }}</p>
+</div>
+<div *ngIf="!atelier">
+  <p>Atelier non trouvé.</p>
+</div>
+<button routerLink="/list">Retour à la liste</button>

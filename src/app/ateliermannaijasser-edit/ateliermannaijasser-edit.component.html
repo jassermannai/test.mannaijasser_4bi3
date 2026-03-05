@@ -1,0 +1,41 @@
+<h2>Modifier un Atelier</h2>
+<form [formGroup]="atelierForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="id">ID:</label>
+    <input type="text" id="id" formControlName="id">
+  </div>
+  <div>
+    <label for="nom">Nom:</label>
+    <input type="text" id="nom" formControlName="nom">
+    <div *ngIf="nom?.invalid && nom?.touched">
+      <div *ngIf="nom?.errors?.['required']">Nom est requis.</div>
+      <div *ngIf="nom?.errors?.['minlength']">Nom doit avoir au moins 5 caractères.</div>
+    </div>
+  </div>
+
+  <div>
+    <label for="emailFormateur">Email Formateur:</label>
+    <input type="email" id="emailFormateur" formControlName="emailFormateur">
+    <div *ngIf="emailFormateur?.invalid && emailFormateur?.touched">
+      <div *ngIf="emailFormateur?.errors?.['required']">Email est requis.</div>
+      <div *ngIf="emailFormateur?.errors?.['email']">Email invalide.</div>
+    </div>
+  </div>
+
+  <div>
+    <label for="nbrParticipant">Nombre de Participants:</label>
+    <input type="number" id="nbrParticipant" formControlName="nbrParticipant">
+    <div *ngIf="nbrParticipant?.invalid && nbrParticipant?.touched">
+      <div *ngIf="nbrParticipant?.errors?.['required']">Nombre de participants est requis.</div>
+      <div *ngIf="nbrParticipant?.errors?.['min']">Doit être au moins 16.</div>
+    </div>
+  </div>
+
+  <div>
+    <label for="statut">Statut:</label>
+    <input type="checkbox" id="statut" formControlName="statut">
+  </div>
+
+  <button type="submit" [disabled]="atelierForm.invalid">Modifier</button>
+</form>
+<button routerLink="/list">Retour à la liste</button>
